@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR;
@@ -10,13 +11,15 @@ namespace Sierpien80
         /// <summary>Dłuższa klatka to przerwa, a nie ruch.</summary>
         private const float LongestFrameS = 0.1f;
         /// <summary>Po takim czasie bez gogli na głowie aplikacja wraca do ekranu startowego, dla następnej osoby.</summary>
-        private const float NextVisitorAfterS = 20;
+        private const double NextVisitorAfterS = 20;
+        /// <summary>Po dłuższej przerwie gracza trzeba ustawić od nowa: mógł w tym czasie usiąść, wstać albo oddać gogle.</summary>
+        private const double SamePlayerS = 1;
 
         private PlayerRig rig;
         private HandShapes shapes;
         private Director director;
         private FrameMeter meter;
-        private float notWornS;
+        private DateTime? takenOffAt;
         private bool isFocused = true;
 
         /// <summary>Od której sceny i którego etapu zacząć, na przykład do zrzutów z Unity. Zwykle od ekranu startowego.</summary>
@@ -52,7 +55,33 @@ namespace Sierpien80
             director = new Director(rig, Build);
             director.Open(StartAt.Scene);
             SetFoveation();
+#if DEVELOPMENT_BUILD && UNITY_ANDROID && !UNITY_EDITOR
+            StartRehearsalOnRequest();
+#endif
         }
+
+#if DEVELOPMENT_BUILD && UNITY_ANDROID && !UNITY_EDITOR
+        /// <summary>Wersja do prób uruchomiona z dopiskiem „proba” sama przechodzi obie sceny i mierzy płynność w goglach.</summary>
+        private static void StartRehearsalOnRequest()
+        {
+            using var player = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+            using var activity = player.GetStatic<AndroidJavaObject>("currentActivity");
+            using var intent = activity.Call<AndroidJavaObject>("getIntent");
+            if (intent.Call<bool>("getBooleanExtra", "proba", false))
+            {
+                var pilot = new Autopilot(line => Debug.Log("PROBA " + line), null);
+                pilot.PlayEverything(1);
+                Rehearsal.Drive = deltaS =>
+                {
+                    pilot.Step(deltaS);
+                    if (pilot.IsDone)
+                    {
+                        Rehearsal.Drive = null;
+                    }
+                };
+            }
+        }
+#endif
 
         private IScene Build(int number, SceneActions actions)
         {
@@ -75,7 +104,8 @@ namespace Sierpien80
         {
             float deltaS = Mathf.Min(Time.deltaTime, LongestFrameS * Mathf.Max(1, Time.timeScale));
             rig.Update();
-            if (!Rehearsal.IsRunning && !IsWatched(deltaS))
+            Rehearsal.Drive?.Invoke(deltaS);
+            if (!Rehearsal.IsRunning && !IsWatched())
             {
                 return;
             }
@@ -87,22 +117,45 @@ namespace Sierpien80
         }
 
         /// <summary>Zdjęte gogle albo otwarte menu wstrzymują scenę razem z dźwiękiem.</summary>
-        private bool IsWatched(float deltaS)
+        private bool IsWatched()
         {
             bool isWorn = PlayerRig.IsWorn;
-            notWornS = isWorn ? 0 : notWornS + deltaS;
             bool isWatched = isWorn && (isFocused || !PlayerRig.HasHeadset);
             AudioListener.pause = !isWatched;
-            if (notWornS > NextVisitorAfterS && director.Number != Director.StartScreen)
+            if (!isWorn)
             {
-                director.Open(Director.StartScreen);
-                notWornS = 0;
+                takenOffAt ??= DateTime.UtcNow;
+            }
+            if (takenOffAt.HasValue)
+            {
+                double awayS = (DateTime.UtcNow - takenOffAt.Value).TotalSeconds;
+                if (awayS > NextVisitorAfterS && director.Number != Director.StartScreen)
+                {
+                    director.Open(Director.StartScreen);
+                }
+                if (isWorn)
+                {
+                    takenOffAt = null;
+                    if (awayS > SamePlayerS)
+                    {
+                        director.Realign();
+                    }
+                }
             }
             // Ekran startowy buduje się od razu, żeby czekał gotowy na następną osobę.
             return isWatched || !director.IsRunning;
         }
 
         private void OnApplicationFocus(bool hasFocus) => isFocused = hasFocus;
+
+        /// <summary>Uśpione gogle zatrzymują całą aplikację. Czas przerwy liczy się wtedy z zegara, bo klatki nie idą.</summary>
+        private void OnApplicationPause(bool isPaused)
+        {
+            if (isPaused)
+            {
+                takenOffAt ??= DateTime.UtcNow;
+            }
+        }
 
         /// <summary>Brzegi obrazu, na które oko patrzy najrzadziej, rysują się z mniejszą dokładnością.</summary>
         private static void SetFoveation()

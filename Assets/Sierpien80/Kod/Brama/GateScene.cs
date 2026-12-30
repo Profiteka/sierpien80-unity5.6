@@ -95,6 +95,10 @@ namespace Sierpien80
 
         public string StageName => story.Stage.Id;
 
+        public string Saying => speech.Current?.Id;
+
+        public ButtonPointer Buttons => buttons;
+
         public GateStory Story => story;
 
         public IReadOnlyList<Speaker> Speakers => people.Speakers;

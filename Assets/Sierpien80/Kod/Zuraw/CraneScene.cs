@@ -80,6 +80,10 @@ namespace Sierpien80
 
         public string StageName => story.Stage.Id;
 
+        public string Saying => speech.Current?.Id;
+
+        public ButtonPointer Buttons => pointer;
+
         public CraneStory Story => story;
 
         public LeverDesk Desk => desk;

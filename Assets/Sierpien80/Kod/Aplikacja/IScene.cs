@@ -11,6 +11,12 @@ namespace Sierpien80
         /// <summary>Etap działającej sceny, na przykład „S1-3”.</summary>
         string StageName { get; }
 
+        /// <summary>Numer kwestii, która teraz pada, albo <c>null</c>.</summary>
+        string Saying { get; }
+
+        /// <summary>Przyciski, które da się teraz wybrać.</summary>
+        ButtonPointer Buttons { get; }
+
         /// <summary>Gracz stoi już na miejscu, a obraz jest jeszcze ciemny.</summary>
         void Prepare();
 

@@ -14,6 +14,8 @@ namespace Sierpien80
         private const float HoverScale = 1.04f;
         private static readonly Color Pressed = new Color(0.72f, 0.72f, 0.72f);
 
+        /// <summary>Nazwa rysunku, na przykład „przycisk/dalej”.</summary>
+        public readonly string Name;
         public readonly Transform Root;
         public readonly Vector2 Size;
         private readonly Action onSelect;
@@ -23,6 +25,7 @@ namespace Sierpien80
         public PanelButton(Transform parent, string picture, Action onSelect)
         {
             this.onSelect = onSelect;
+            Name = picture;
             Size = Pictures.SizeOf(picture);
             Root = new GameObject("Przycisk " + picture).transform;
             Root.SetParent(parent, false);
@@ -91,6 +94,8 @@ namespace Sierpien80
 
         /// <summary>Dłoń, która wskazuje przycisk.</summary>
         public bool IsPointing(Hand hand) => pointed[(int)hand.Side] != null;
+
+        public PanelButton Find(string name) => buttons.Find(button => button.Name == name);
 
         public PanelButton Add(PanelButton button)
         {

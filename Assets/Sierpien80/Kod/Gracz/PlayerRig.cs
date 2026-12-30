@@ -136,8 +136,12 @@ namespace Sierpien80
             Origin.SetPositionAndRotation(eyes - turn * head.localPosition, turn);
         }
 
-        /// <summary>W próbie bez gogli głowę prowadzi komputer.</summary>
-        public void LookAt(Vector3 eyes, Quaternion look) => head.SetPositionAndRotation(eyes, look);
+        /// <summary>W próbie bez gogli położenie głowy w pokoju podaje komputer zamiast czujników.</summary>
+        public void SimulateHead(Vector3 placeInRoom, Quaternion turnInRoom)
+        {
+            head.GetComponent<TrackedPoseDriver>().enabled = false;
+            head.SetLocalPositionAndRotation(placeInRoom, turnInRoom);
+        }
 
         /// <summary>Kierunek, w którym zwrócona jest twarz, jako obrót wokół osi pionowej w układzie Unity.</summary>
         private static float FaceDeg(Quaternion orientation)

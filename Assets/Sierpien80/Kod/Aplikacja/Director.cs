@@ -45,13 +45,7 @@ namespace Sierpien80
             this.build = build;
             // Gracz może w goglach wyśrodkować widok. Układ odniesienia wtedy się przesuwa,
             // więc jeszcze raz ustawiamy go na miejscu startu, znowu na właściwej wysokości.
-            rig.Recentered += () =>
-            {
-                if (phase == Phase.Running)
-                {
-                    Align();
-                }
-            };
+            rig.Recentered += Realign;
         }
 
         public IScene Scene { get; private set; }
@@ -68,6 +62,15 @@ namespace Sierpien80
             next = number;
             frames = 0;
             phase = Phase.Loading;
+        }
+
+        /// <summary>Jeszcze raz ustawia gracza na miejscu startu, na przykład gdy gogle założyła następna osoba.</summary>
+        public void Realign()
+        {
+            if (phase == Phase.Running)
+            {
+                Align();
+            }
         }
 
         public void Update(float deltaS)

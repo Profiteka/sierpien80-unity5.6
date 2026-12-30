@@ -51,6 +51,10 @@ namespace Sierpien80
 
         public string StageName => "start";
 
+        public string Saying => null;
+
+        public ButtonPointer Buttons => pointer;
+
         public void Prepare()
         {
         }
