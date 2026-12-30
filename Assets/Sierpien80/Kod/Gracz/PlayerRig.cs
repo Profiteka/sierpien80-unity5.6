@@ -34,6 +34,13 @@ namespace Sierpien80
     {
         /// <summary>Poniżej tej długości rzut wzroku na podłogę nie mówi, dokąd zwrócona jest twarz.</summary>
         private const float MinHorizontal = 0.3f;
+        /// <summary>Większy i szybszy skok między klatkami to nie ruch głowy, tylko przesunięty układ odniesienia gogli.</summary>
+        private const float JumpM = 0.35f;
+        private const float JumpMPerS = 8;
+        private const float JumpDeg = 45;
+        private const float JumpDegPerS = 1500;
+        /// <summary>Tyle klatek pod rząd głowa musi być widoczna bez skoków, zanim ustawimy gracza na miejscu startu.</summary>
+        private const int SteadyFrames = 12;
 
         public readonly Transform Origin;
         public readonly Camera Camera;
@@ -42,6 +49,13 @@ namespace Sierpien80
         private readonly Transform head;
         private readonly List<XRInputSubsystem> trackers = new List<XRInputSubsystem>();
         private bool isListening;
+        private int steady;
+        /// <summary>Czy ostatnie ustawienie gracza wzięło się z prawdziwego położenia głowy w obecnym układzie odniesienia.</summary>
+        private bool isPlacedForReal;
+        private Vector3 lastPlace;
+        private Quaternion lastTurn = Quaternion.identity;
+        private bool hasPresence;
+        private bool ignoresPresence;
 
         public PlayerRig()
         {
@@ -50,7 +64,7 @@ namespace Sierpien80
             head = headItem.transform;
             head.SetParent(Origin, false);
             Camera = headItem.AddComponent<Camera>();
-            Camera.nearClipPlane = 0.06f;
+            Camera.nearClipPlane = 0.1f;
             Camera.farClipPlane = 9500;
             Camera.clearFlags = CameraClearFlags.SolidColor;
             Camera.backgroundColor = Color.black;
@@ -67,11 +81,14 @@ namespace Sierpien80
             Fade = new ScreenFade(head);
         }
 
-        /// <summary>Gracz przytrzymał przycisk wyśrodkowania widoku, więc trzeba go ustawić jeszcze raz.</summary>
+        /// <summary>Gracz wyśrodkował widok albo gogle zmieniły układ odniesienia, więc trzeba go ustawić jeszcze raz.</summary>
         public event System.Action Recentered;
 
-        /// <summary>Czy obraz idzie do gogli. Bez nich widok na monitorze stoi w miejscu startu.</summary>
-        public static bool HasHeadset => XRSettings.isDeviceActive;
+        /// <summary>
+        /// Czy obraz idzie do gogli. Bez nich widok na monitorze stoi w miejscu startu. Aplikacja zainstalowana w goglach
+        /// zaczyna działać, zanim zgłosi się ekran, więc tam gogle są zawsze.
+        /// </summary>
+        public static bool HasHeadset => Application.platform == RuntimePlatform.Android || XRSettings.isDeviceActive;
 
         public Vector3 Eyes => head.position;
 
@@ -83,44 +100,49 @@ namespace Sierpien80
         /// <summary>Kierunek twarzy w stopniach układu źródłowego: zero to strona bramy, plus to lewo.</summary>
         public float HeadTurnDeg => -FaceDeg(head.rotation);
 
-        /// <summary>Czy gogle podają już prawdziwe położenie głowy.</summary>
-        public bool IsHeadTracked
+        /// <summary>Czy gogle podają już prawdziwe i ustalone położenie głowy.</summary>
+        public bool IsHeadTracked => !HasHeadset || Rehearsal.IsRunning || steady >= SteadyFrames;
+
+        /// <summary>Czy ktoś ma gogle na głowie. Czujnik mają wszystkie Questy.</summary>
+        public bool IsWorn
         {
             get
             {
-                if (!HasHeadset || Rehearsal.IsRunning)
+                InputDevice device = InputDevices.GetDeviceAtXRNode(XRNode.Head);
+                if (ignoresPresence || !device.isValid || !device.TryGetFeatureValue(CommonUsages.userPresence, out bool isWorn))
                 {
                     return true;
                 }
-                InputDevice device = InputDevices.GetDeviceAtXRNode(XRNode.Head);
-                const InputTrackingState whole = InputTrackingState.Position | InputTrackingState.Rotation;
-                return device.isValid && device.TryGetFeatureValue(CommonUsages.trackingState, out InputTrackingState state)
-                    && (state & whole) == whole && head.localPosition != Vector3.zero;
+                hasPresence |= isWorn;
+                return isWorn;
             }
         }
 
-        /// <summary>Czy ktoś ma gogle na głowie. Czujnik mają wszystkie Questy.</summary>
-        public static bool IsWorn
+        private bool IsHeadSeen
         {
             get
             {
                 InputDevice device = InputDevices.GetDeviceAtXRNode(XRNode.Head);
-                if (!device.isValid || !device.TryGetFeatureValue(CommonUsages.userPresence, out bool isWorn))
+                if (!device.isValid || head.localPosition == Vector3.zero)
                 {
-                    return true;
+                    return false;
                 }
-                return isWorn;
+                const InputTrackingState whole = InputTrackingState.Position | InputTrackingState.Rotation;
+                return !device.TryGetFeatureValue(CommonUsages.trackingState, out InputTrackingState state) || (state & whole) == whole;
             }
         }
 
         public void Update()
         {
             ListenForRecentering();
+            WatchForJumps();
             foreach (Hand hand in Hands)
             {
                 if (!Rehearsal.IsRunning)
                 {
                     hand.Update();
+                    // Spust naciska tylko ktoś w goglach. Jeśli czujnik nigdy nikogo nie zauważył, to nie działa.
+                    ignoresPresence |= hand.WasTriggerPressed && !hasPresence;
                 }
             }
         }
@@ -134,6 +156,7 @@ namespace Sierpien80
             Quaternion turn = Quaternion.Euler(0, -start.TurnDeg - FaceDeg(head.localRotation), 0);
             Vector3 eyes = Curves.ToUnity(start.Floor) + Vector3.up * start.EyesM;
             Origin.SetPositionAndRotation(eyes - turn * head.localPosition, turn);
+            isPlacedForReal = steady >= SteadyFrames;
         }
 
         /// <summary>W próbie bez gogli położenie głowy w pokoju podaje komputer zamiast czujników.</summary>
@@ -184,9 +207,50 @@ namespace Sierpien80
                     continue;
                 }
                 tracker.TrySetTrackingOriginMode(TrackingOriginModeFlags.Floor);
-                tracker.trackingOriginUpdated += _ => Recentered?.Invoke();
+                tracker.trackingOriginUpdated += _ => Lose();
                 isListening = true;
             }
+        }
+
+        /// <summary>
+        /// Gogle mogą przesunąć swój układ odniesienia bez zapowiedzi, na przykład tuż po starcie. Głowa przeskakuje wtedy
+        /// o kilkadziesiąt centymetrów w jednej klatce, a wysokość oczu przestaje się zgadzać. Trzeba ustawić gracza od nowa.
+        /// </summary>
+        private void WatchForJumps()
+        {
+            if (!HasHeadset || Rehearsal.IsRunning)
+            {
+                return;
+            }
+            if (!IsHeadSeen)
+            {
+                steady = 0;
+                return;
+            }
+            float seconds = Mathf.Max(Time.unscaledDeltaTime, 0.005f);
+            float moved = Vector3.Distance(head.localPosition, lastPlace);
+            float turned = Quaternion.Angle(head.localRotation, lastTurn);
+            lastPlace = head.localPosition;
+            lastTurn = head.localRotation;
+            bool isJump = (moved > JumpM && moved / seconds > JumpMPerS) || (turned > JumpDeg && turned / seconds > JumpDegPerS);
+            if (isJump && steady > 0)
+            {
+                Lose();
+                return;
+            }
+            steady = Mathf.Min(steady + 1, SteadyFrames);
+            if (steady == SteadyFrames && !isPlacedForReal)
+            {
+                // Scena ruszyła, zanim gogle podały położenie głowy. Dopiero teraz wiadomo, gdzie naprawdę jest gracz.
+                Recentered?.Invoke();
+            }
+        }
+
+        private void Lose()
+        {
+            steady = 0;
+            isPlacedForReal = false;
+            Recentered?.Invoke();
         }
     }
 }

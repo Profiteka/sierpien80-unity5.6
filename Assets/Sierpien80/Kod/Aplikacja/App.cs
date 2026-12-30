@@ -21,6 +21,7 @@ namespace Sierpien80
         private SmoothnessGuard guard;
         private DateTime? takenOffAt;
         private bool isFocused = true;
+        private bool hasSeenFocus;
 
         /// <summary>Od której sceny i którego etapu zacząć, na przykład do zrzutów z Unity. Zwykle od ekranu startowego.</summary>
         public static (int Scene, string Stage) StartAt { get; set; } = (Director.StartScreen, null);
@@ -121,8 +122,8 @@ namespace Sierpien80
         /// <summary>Zdjęte gogle albo otwarte menu wstrzymują scenę razem z dźwiękiem.</summary>
         private bool IsWatched()
         {
-            bool isWorn = PlayerRig.IsWorn;
-            bool isWatched = isWorn && (isFocused || !PlayerRig.HasHeadset);
+            bool isWorn = rig.IsWorn;
+            bool isWatched = isWorn && (IsInFront || !PlayerRig.HasHeadset);
             AudioListener.pause = !isWatched;
             if (!isWorn)
             {
@@ -148,7 +149,14 @@ namespace Sierpien80
             return isWatched || !director.IsRunning;
         }
 
-        private void OnApplicationFocus(bool hasFocus) => isFocused = hasFocus;
+        /// <summary>Kontrolery działają tylko w aplikacji na wierzchu, więc zastępują powiadomienie, które mogło nie przyjść po starcie.</summary>
+        private bool IsInFront => isFocused || (!hasSeenFocus && (rig.Hands[0].IsTracked || rig.Hands[1].IsTracked));
+
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            isFocused = hasFocus;
+            hasSeenFocus |= hasFocus;
+        }
 
         /// <summary>Uśpione gogle zatrzymują całą aplikację. Czas przerwy liczy się wtedy z zegara, bo klatki nie idą.</summary>
         private void OnApplicationPause(bool isPaused)
