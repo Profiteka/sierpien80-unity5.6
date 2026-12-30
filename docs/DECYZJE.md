@@ -44,3 +44,4 @@ Wszystkie dziesięć ma swoje miejsce w aplikacji. Gogle rysują obraz 72 razy n
 | U-14 | Aplikacja używa standardu OpenXR bez dodatków producenta gogli | Działa na Quest 2, 3, 3S i Pro. Model gogli w muzeum nie jest jeszcze znany |
 | U-15 | Odświeżanie 72 Hz, wygładzanie krawędzi 4×, brzeg obrazu rysowany mniej dokładnie | Zapas mocy na dłuższą pracę bez przegrzania |
 | U-16 | Cały świat powstaje w kodzie z plików `Resources/Dane`. Scena w Unity jest prawie pusta | Każdą zmianę widać w historii repozytorium |
+| U-17 | Gdy klatek jest za mało, aplikacja sama upraszcza obraz: najpierw brzegi pola widzenia, potem rozdzielczość do 90%, a na końcu do 80% | Gogle w muzeum mogą być słabsze niż Quest 3. Do dokładniejszego obrazu nie wraca przed ponownym uruchomieniem, żeby nic nie migało |

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.XR;
 
 namespace Sierpien80
 {
@@ -19,6 +18,7 @@ namespace Sierpien80
         private HandShapes shapes;
         private Director director;
         private FrameMeter meter;
+        private SmoothnessGuard guard;
         private DateTime? takenOffAt;
         private bool isFocused = true;
 
@@ -52,9 +52,9 @@ namespace Sierpien80
             rig = new PlayerRig();
             shapes = new HandShapes();
             meter = new FrameMeter();
+            guard = new SmoothnessGuard();
             director = new Director(rig, Build);
             director.Open(StartAt.Scene);
-            SetFoveation();
 #if DEVELOPMENT_BUILD && UNITY_ANDROID && !UNITY_EDITOR
             StartRehearsalOnRequest();
 #endif
@@ -86,6 +86,7 @@ namespace Sierpien80
         private IScene Build(int number, SceneActions actions)
         {
             meter.Begin(number);
+            guard.Begin();
             // Skok do etapu dotyczy tylko pierwszego uruchomienia. „Jeszcze raz” zaczyna od początku.
             string stage = StartAt.Stage;
             StartAt = (Director.StartScreen, null);
@@ -113,6 +114,7 @@ namespace Sierpien80
             if (director.IsRunning)
             {
                 meter.Add(Time.unscaledDeltaTime);
+                guard.Add(Time.unscaledDeltaTime);
             }
         }
 
@@ -154,17 +156,6 @@ namespace Sierpien80
             if (isPaused)
             {
                 takenOffAt ??= DateTime.UtcNow;
-            }
-        }
-
-        /// <summary>Brzegi obrazu, na które oko patrzy najrzadziej, rysują się z mniejszą dokładnością.</summary>
-        private static void SetFoveation()
-        {
-            var displays = new List<XRDisplaySubsystem>();
-            SubsystemManager.GetSubsystems(displays);
-            foreach (XRDisplaySubsystem display in displays)
-            {
-                display.foveatedRenderingLevel = 0.6f;
             }
         }
     }
