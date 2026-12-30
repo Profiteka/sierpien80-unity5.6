@@ -121,6 +121,7 @@ namespace Sierpien80.Edytor
                 if (wanted.Contains(feature.GetType().Name))
                 {
                     feature.enabled = true;
+                    KeepPermissionsToMinimum(feature);
                     EditorUtility.SetDirty(feature);
                     enabled.Add(feature.GetType().Name);
                 }
@@ -128,6 +129,24 @@ namespace Sierpien80.Edytor
             EditorUtility.SetDirty(openXr);
             AssetDatabase.SaveAssets();
             Debug.Log($"OpenXR {group}: {string.Join(", ", enabled)}; brakuje: {string.Join(", ", wanted.Except(enabled))}");
+        }
+
+        /// <summary>Wtyczka domyślnie żąda śledzenia wzroku i dostępu do internetu. Gra nie używa ani jednego, ani drugiego.</summary>
+        private static void KeepPermissionsToMinimum(OpenXRFeature feature)
+        {
+            var fields = new SerializedObject(feature);
+            Set(fields, "useEyeTracking", false);
+            Set(fields, "forceRemoveInternetPermission", true);
+            fields.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void Set(SerializedObject fields, string name, bool value)
+        {
+            SerializedProperty field = fields.FindProperty(name);
+            if (field != null)
+            {
+                field.boolValue = value;
+            }
         }
 
         /// <summary>Naprawia to, co wtyczka OpenXR uznaje za błąd wstrzymujący budowanie.</summary>

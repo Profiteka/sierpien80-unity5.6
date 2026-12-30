@@ -19,9 +19,13 @@ Wynik trafia do `Raport/proba.txt`, a zdjęcia każdego etapu do `Raport/obraz`.
 | Data | Gdzie | Co sprawdzono | Wynik |
 | --- | --- | --- | --- |
 | 30.12.2026 | Kod gry uruchomiony poza Unity | Przejście obu scen na siedząco i na stojąco | Obie sceny dochodzą do końca, 19 z 19 kwestii, wysokości oczu i kolejność przycisków poprawne |
+| 30.12.2026 | Unity 6000.7.1f1 na komputerze, bez gogli | Próba automatyczna: obie sceny w obu kolejnościach, gracz siedzi (głowa na 1,12 m, obrócona o 35°) i stoi (1,71 m, obrócona o −100°) | DOBRZE, 0 błędów w dzienniku. Oczy 1,400 m na starcie, 1,200 m w kabinie i 1,650 m przy bramie. „Dalej” i „Zakończ” 0,33 m na prawo od „Jeszcze raz”. Ładunek stoi na podporach, paczka oddana |
+| 30.12.2026 | Unity 6000.7.1f1 na komputerze, bez gogli | Obciążenie obrazu w tej samej próbie | 30–58 rysowań i 418–646 tysięcy trójkątów na klatkę, ekran startowy 10 rysowań |
+| 30.12.2026 | Unity 6000.7.1f1 na komputerze | Budowa końcowego APK i ta sama próba automatyczna po niej | Budowa bez błędów, plik 69 842 315 bajtów. Próba: DOBRZE, 0 błędów |
 
 ## Czego jeszcze nie sprawdzono
 
-- Płynności, wygody i czytelności w goglach.
+- Uruchomienia APK w goglach oraz płynności, wygody i czytelności w goglach.
+- Sterowania prawdziwymi kontrolerami.
 - Brzmienia i głośności w goglach.
 - Pracy przez kilka godzin bez przerwy, na przykład w muzeum.

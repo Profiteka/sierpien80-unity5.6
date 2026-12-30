@@ -4,5 +4,10 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
-  m_configObjects: {}
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Sierpien80/Start.unity
+    guid: 661e171f4fcbdcc40bf2614e163c8bab
+  m_configObjects:
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 330cdb505f0446a4ba1809c8cc90d4b3, type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: ecdcb0de95f5c784c848e65f55f37bff, type: 2}
