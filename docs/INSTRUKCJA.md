@@ -18,6 +18,13 @@ Potrzebne są: plik `Sierpien80.apk`, komputer z programem Meta VR Developer Hub
 
 Nową wersję instaluje się tak samo. Zastępuje poprzednią.
 
+Tryb dewelopera włącza się w każdych goglach raz:
+
+1. Osoba, na której konto Meta zalogowane są gogle, zakłada konto dewelopera na [stronie dla deweloperów Meta](https://developers.meta.com/vr/sign-up/) i [potwierdza je](https://developers.meta.com/vr/manage/verify/). Musi mieć ukończone 18 lat.
+2. W telefonie otwiera aplikację Meta Horizon, dotyka ikony gogli, a potem nazwy tych gogli.
+3. Dotyka „Headset Settings”, potem „Developer Mode” i włącza przełącznik.
+4. Po podłączeniu kabla wybiera w goglach „Zawsze zezwalaj z tego komputera” (Always allow from this computer).
+
 ## 2. Dla obsługi
 
 ### Zanim podasz gogle
