@@ -495,5 +495,26 @@
   "height": 256,
   "widthM": 0.3,
   "heightM": 0.3
+ },
+ {
+  "name": "plansza/start",
+  "width": 1440,
+  "height": 708,
+  "widthM": 0.96,
+  "heightM": 0.47182560355042374
+ },
+ {
+  "name": "przycisk/scena1",
+  "width": 1440,
+  "height": 131,
+  "widthM": 0.96,
+  "heightM": 0.08743662036017782
+ },
+ {
+  "name": "przycisk/scena2",
+  "width": 1440,
+  "height": 131,
+  "widthM": 0.96,
+  "heightM": 0.08743662036017782
  }
 ]

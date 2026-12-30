@@ -8,7 +8,7 @@ namespace Sierpien80.Edytor
     {
         private const string Root = "Assets/Sierpien80/Resources/";
 
-        public override uint GetVersion() => 3;
+        public override uint GetVersion() => 4;
 
         private void OnPreprocessTexture()
         {
@@ -19,8 +19,8 @@ namespace Sierpien80.Edytor
             var importer = (TextureImporter)assetImporter;
             string name = assetPath.Substring(Root.Length);
             bool isMaterial = name.StartsWith("Materialy/");
+            bool isNoise = name.StartsWith("Materialy/szum");
             bool isGround = name.StartsWith("Rysunki/ziemia/");
-            bool isSmall = name.StartsWith("Rysunki/przycisk/") || name.StartsWith("Rysunki/dzwignia/");
             importer.textureType = TextureImporterType.Default;
             importer.sRGBTexture = !isMaterial;
             importer.mipmapEnabled = true;
@@ -28,7 +28,7 @@ namespace Sierpien80.Edytor
             importer.isReadable = false;
             importer.npotScale = TextureImporterNPOTScale.None;
             importer.wrapMode = isMaterial ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
-            importer.filterMode = isMaterial ? FilterMode.Bilinear : FilterMode.Trilinear;
+            importer.filterMode = isMaterial && !isNoise ? FilterMode.Bilinear : FilterMode.Trilinear;
             importer.anisoLevel = isGround ? 4 : isMaterial ? 1 : 2;
             importer.alphaSource = TextureImporterAlphaSource.FromInput;
             importer.alphaIsTransparency = !isMaterial && !isGround;
@@ -40,7 +40,8 @@ namespace Sierpien80.Edytor
                 name = "Android",
                 overridden = true,
                 maxTextureSize = isMaterial ? 512 : 2048,
-                format = isMaterial || isGround ? TextureImporterFormat.ASTC_6x6 : isSmall ? TextureImporterFormat.ASTC_4x4 : TextureImporterFormat.ASTC_4x4,
+                // Napisy i szumy potrzebują dokładniejszego zapisu: na nich od razu widać kwadraciki.
+                format = (isMaterial && !isNoise) || isGround ? TextureImporterFormat.ASTC_6x6 : TextureImporterFormat.ASTC_4x4,
                 compressionQuality = 50,
             });
         }
