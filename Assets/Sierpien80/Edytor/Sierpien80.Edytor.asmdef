@@ -1,0 +1,17 @@
+{
+    "name": "Sierpien80.Edytor",
+    "rootNamespace": "Sierpien80.Edytor",
+    "references": [
+        "Sierpien80",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.XR.Management",
+        "Unity.XR.Management.Editor",
+        "Unity.XR.OpenXR",
+        "Unity.XR.OpenXR.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "autoReferenced": true
+}

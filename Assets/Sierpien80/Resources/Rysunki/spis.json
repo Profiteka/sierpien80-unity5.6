@@ -1,0 +1,499 @@
+[
+ {
+  "name": "zuraw/L1-01_0",
+  "width": 1430,
+  "height": 151,
+  "widthM": 1.1,
+  "heightM": 0.11624556771333555
+ },
+ {
+  "name": "zuraw/L1-01_1",
+  "width": 1430,
+  "height": 151,
+  "widthM": 1.1,
+  "heightM": 0.11624556771333555
+ },
+ {
+  "name": "zuraw/L1-01_2",
+  "width": 1430,
+  "height": 151,
+  "widthM": 1.1,
+  "heightM": 0.11624556771333555
+ },
+ {
+  "name": "zuraw/L1-01_3",
+  "width": 1430,
+  "height": 151,
+  "widthM": 1.1,
+  "heightM": 0.11624556771333555
+ },
+ {
+  "name": "zuraw/L1-02_0",
+  "width": 1430,
+  "height": 151,
+  "widthM": 1.1,
+  "heightM": 0.11624556771333555
+ },
+ {
+  "name": "zuraw/L1-02_1",
+  "width": 1430,
+  "height": 151,
+  "widthM": 1.1,
+  "heightM": 0.11624556771333555
+ },
+ {
+  "name": "zuraw/L1-02_2",
+  "width": 1430,
+  "height": 151,
+  "widthM": 1.1,
+  "heightM": 0.11624556771333555
+ },
+ {
+  "name": "zuraw/L1-03_0",
+  "width": 1430,
+  "height": 151,
+  "widthM": 1.1,
+  "heightM": 0.11624556771333555
+ },
+ {
+  "name": "zuraw/L1-03_1",
+  "width": 1430,
+  "height": 151,
+  "widthM": 1.1,
+  "heightM": 0.11624556771333555
+ },
+ {
+  "name": "zuraw/L1-04_0",
+  "width": 1430,
+  "height": 151,
+  "widthM": 1.1,
+  "heightM": 0.11624556771333555
+ },
+ {
+  "name": "zuraw/L1-04_1",
+  "width": 1430,
+  "height": 151,
+  "widthM": 1.1,
+  "heightM": 0.11624556771333555
+ },
+ {
+  "name": "zuraw/L1-05_0",
+  "width": 1430,
+  "height": 151,
+  "widthM": 1.1,
+  "heightM": 0.11624556771333555
+ },
+ {
+  "name": "zuraw/L1-06_0",
+  "width": 1430,
+  "height": 151,
+  "widthM": 1.1,
+  "heightM": 0.11624556771333555
+ },
+ {
+  "name": "zuraw/L1-07_0",
+  "width": 1430,
+  "height": 151,
+  "widthM": 1.1,
+  "heightM": 0.11624556771333555
+ },
+ {
+  "name": "zuraw/L1-07_1",
+  "width": 1430,
+  "height": 151,
+  "widthM": 1.1,
+  "heightM": 0.11624556771333555
+ },
+ {
+  "name": "zuraw/L1-07_2",
+  "width": 1430,
+  "height": 151,
+  "widthM": 1.1,
+  "heightM": 0.11624556771333555
+ },
+ {
+  "name": "zuraw/polecenie_nauka_obrotu",
+  "width": 1430,
+  "height": 151,
+  "widthM": 1.1,
+  "heightM": 0.11624556771333555
+ },
+ {
+  "name": "zuraw/polecenie_nauka_haka",
+  "width": 1430,
+  "height": 151,
+  "widthM": 1.1,
+  "heightM": 0.11624556771333555
+ },
+ {
+  "name": "zuraw/polecenie_obroc_w_prawo",
+  "width": 1430,
+  "height": 151,
+  "widthM": 1.1,
+  "heightM": 0.11624556771333555
+ },
+ {
+  "name": "zuraw/polecenie_obroc_w_lewo",
+  "width": 1430,
+  "height": 151,
+  "widthM": 1.1,
+  "heightM": 0.11624556771333555
+ },
+ {
+  "name": "zuraw/polecenie_opusc",
+  "width": 1430,
+  "height": 151,
+  "widthM": 1.1,
+  "heightM": 0.11624556771333555
+ },
+ {
+  "name": "zuraw/polecenie_pomoc",
+  "width": 1430,
+  "height": 151,
+  "widthM": 1.1,
+  "heightM": 0.11624556771333555
+ },
+ {
+  "name": "brama/L2-01_0",
+  "width": 1430,
+  "height": 192,
+  "widthM": 1.1,
+  "heightM": 0.14766328871693976
+ },
+ {
+  "name": "brama/L2-01_1",
+  "width": 1430,
+  "height": 192,
+  "widthM": 1.1,
+  "heightM": 0.14766328871693976
+ },
+ {
+  "name": "brama/L2-01_2",
+  "width": 1430,
+  "height": 192,
+  "widthM": 1.1,
+  "heightM": 0.14766328871693976
+ },
+ {
+  "name": "brama/L2-02_0",
+  "width": 1430,
+  "height": 192,
+  "widthM": 1.1,
+  "heightM": 0.14766328871693976
+ },
+ {
+  "name": "brama/L2-02_1",
+  "width": 1430,
+  "height": 192,
+  "widthM": 1.1,
+  "heightM": 0.14766328871693976
+ },
+ {
+  "name": "brama/L2-02_2",
+  "width": 1430,
+  "height": 192,
+  "widthM": 1.1,
+  "heightM": 0.14766328871693976
+ },
+ {
+  "name": "brama/L2-03_0",
+  "width": 1430,
+  "height": 192,
+  "widthM": 1.1,
+  "heightM": 0.14766328871693976
+ },
+ {
+  "name": "brama/L2-03_1",
+  "width": 1430,
+  "height": 192,
+  "widthM": 1.1,
+  "heightM": 0.14766328871693976
+ },
+ {
+  "name": "brama/N2-01_0",
+  "width": 1430,
+  "height": 192,
+  "widthM": 1.1,
+  "heightM": 0.14766328871693976
+ },
+ {
+  "name": "brama/N2-01_1",
+  "width": 1430,
+  "height": 192,
+  "widthM": 1.1,
+  "heightM": 0.14766328871693976
+ },
+ {
+  "name": "brama/N2-02_0",
+  "width": 1430,
+  "height": 192,
+  "widthM": 1.1,
+  "heightM": 0.14766328871693976
+ },
+ {
+  "name": "brama/N2-02_1",
+  "width": 1430,
+  "height": 192,
+  "widthM": 1.1,
+  "heightM": 0.14766328871693976
+ },
+ {
+  "name": "brama/N2-03_0",
+  "width": 1430,
+  "height": 192,
+  "widthM": 1.1,
+  "heightM": 0.14766328871693976
+ },
+ {
+  "name": "brama/N2-03_1",
+  "width": 1430,
+  "height": 192,
+  "widthM": 1.1,
+  "heightM": 0.14766328871693976
+ },
+ {
+  "name": "brama/N2-04_0",
+  "width": 1430,
+  "height": 192,
+  "widthM": 1.1,
+  "heightM": 0.14766328871693976
+ },
+ {
+  "name": "brama/N2-04_1",
+  "width": 1430,
+  "height": 192,
+  "widthM": 1.1,
+  "heightM": 0.14766328871693976
+ },
+ {
+  "name": "brama/M2-01_0",
+  "width": 1430,
+  "height": 192,
+  "widthM": 1.1,
+  "heightM": 0.14766328871693976
+ },
+ {
+  "name": "brama/M2-01_1",
+  "width": 1430,
+  "height": 192,
+  "widthM": 1.1,
+  "heightM": 0.14766328871693976
+ },
+ {
+  "name": "brama/L2-04_0",
+  "width": 1430,
+  "height": 192,
+  "widthM": 1.1,
+  "heightM": 0.14766328871693976
+ },
+ {
+  "name": "brama/L2-04_1",
+  "width": 1430,
+  "height": 192,
+  "widthM": 1.1,
+  "heightM": 0.14766328871693976
+ },
+ {
+  "name": "brama/L2-04_2",
+  "width": 1430,
+  "height": 192,
+  "widthM": 1.1,
+  "heightM": 0.14766328871693976
+ },
+ {
+  "name": "brama/polecenie_zapytaj",
+  "width": 1430,
+  "height": 192,
+  "widthM": 1.1,
+  "heightM": 0.14766328871693976
+ },
+ {
+  "name": "brama/polecenie_zapytaj_przy_bramie",
+  "width": 1430,
+  "height": 192,
+  "widthM": 1.1,
+  "heightM": 0.14766328871693976
+ },
+ {
+  "name": "brama/polecenie_podajesz_nazwisko",
+  "width": 1430,
+  "height": 192,
+  "widthM": 1.1,
+  "heightM": 0.14766328871693976
+ },
+ {
+  "name": "brama/polecenie_czekaj",
+  "width": 1430,
+  "height": 192,
+  "widthM": 1.1,
+  "heightM": 0.14766328871693976
+ },
+ {
+  "name": "krata/L2-05_0",
+  "width": 968,
+  "height": 169,
+  "widthM": 0.44,
+  "heightM": 0.07663924496178107
+ },
+ {
+  "name": "krata/L2-05_1",
+  "width": 968,
+  "height": 169,
+  "widthM": 0.44,
+  "heightM": 0.07663924496178107
+ },
+ {
+  "name": "krata/N2-05_0",
+  "width": 968,
+  "height": 169,
+  "widthM": 0.44,
+  "heightM": 0.07663924496178107
+ },
+ {
+  "name": "krata/N2-05_1",
+  "width": 968,
+  "height": 169,
+  "widthM": 0.44,
+  "heightM": 0.07663924496178107
+ },
+ {
+  "name": "krata/N2-05_2",
+  "width": 968,
+  "height": 169,
+  "widthM": 0.44,
+  "heightM": 0.07663924496178107
+ },
+ {
+  "name": "krata/L2-06_0",
+  "width": 968,
+  "height": 169,
+  "widthM": 0.44,
+  "heightM": 0.07663924496178107
+ },
+ {
+  "name": "krata/L2-06_1",
+  "width": 968,
+  "height": 169,
+  "widthM": 0.44,
+  "heightM": 0.07663924496178107
+ },
+ {
+  "name": "krata/polecenie_podaj_paczke",
+  "width": 968,
+  "height": 169,
+  "widthM": 0.44,
+  "heightM": 0.07663924496178107
+ },
+ {
+  "name": "krata/polecenie_pomoc",
+  "width": 968,
+  "height": 169,
+  "widthM": 0.44,
+  "heightM": 0.07663924496178107
+ },
+ {
+  "name": "dzwignia/obrot",
+  "width": 600,
+  "height": 190,
+  "widthM": 0.25,
+  "heightM": 0.07911021746322552
+ },
+ {
+  "name": "dzwignia/hak",
+  "width": 600,
+  "height": 255,
+  "widthM": 0.25,
+  "heightM": 0.10621464381392078
+ },
+ {
+  "name": "plansza/scena1",
+  "width": 1500,
+  "height": 1005,
+  "widthM": 1,
+  "heightM": 0.6701204329510755
+ },
+ {
+  "name": "plansza/scena2",
+  "width": 1500,
+  "height": 1227,
+  "widthM": 1,
+  "heightM": 0.8177811444903389
+ },
+ {
+  "name": "przycisk/dalej",
+  "width": 540,
+  "height": 117,
+  "widthM": 0.3,
+  "heightM": 0.06480336457481323
+ },
+ {
+  "name": "przycisk/jeszcze_raz",
+  "width": 540,
+  "height": 117,
+  "widthM": 0.3,
+  "heightM": 0.06480336457481323
+ },
+ {
+  "name": "przycisk/zakoncz",
+  "width": 540,
+  "height": 117,
+  "widthM": 0.3,
+  "heightM": 0.06480336457481323
+ },
+ {
+  "name": "przycisk/wyjscie_zuraw",
+  "width": 626,
+  "height": 95,
+  "widthM": 0.3477843539832382,
+  "heightM": 0.05292274773609747
+ },
+ {
+  "name": "przycisk/wyjscie_brama",
+  "width": 767,
+  "height": 117,
+  "widthM": 0.42585839263253655,
+  "heightM": 0.06480336457481323
+ },
+ {
+  "name": "ziemia/zuraw_0",
+  "width": 2040,
+  "height": 2040,
+  "widthM": 0,
+  "heightM": 0
+ },
+ {
+  "name": "ziemia/zuraw_1",
+  "width": 1700,
+  "height": 2040,
+  "widthM": 0,
+  "heightM": 0
+ },
+ {
+  "name": "ziemia/zuraw_2",
+  "width": 1674,
+  "height": 1386,
+  "widthM": 0,
+  "heightM": 0
+ },
+ {
+  "name": "ziemia/brama_0",
+  "width": 1760,
+  "height": 2024,
+  "widthM": 0,
+  "heightM": 0
+ },
+ {
+  "name": "rysunek/tablica",
+  "width": 512,
+  "height": 832,
+  "widthM": 1.22,
+  "heightM": 1.98
+ },
+ {
+  "name": "rysunek/dymek",
+  "width": 256,
+  "height": 256,
+  "widthM": 0.3,
+  "heightM": 0.3
+ }
+]

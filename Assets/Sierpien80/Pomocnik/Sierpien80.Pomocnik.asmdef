@@ -1,0 +1,9 @@
+{
+    "name": "Sierpien80.Pomocnik",
+    "rootNamespace": "Sierpien80.Pomocnik",
+    "references": [],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "autoReferenced": false
+}
