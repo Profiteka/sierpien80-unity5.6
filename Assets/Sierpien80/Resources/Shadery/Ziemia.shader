@@ -111,6 +111,14 @@ Shader "Sierpien80/Ziemia"
                 // Smary, sadza i ślady opon z lat pracy.
                 half stain = smoothstep(0.55h, 0.8h, noise2.g * 0.6h + noise.g * 0.4h);
                 color *= 1.0h - stain * 0.32h;
+                if (_IsDusk < 0.5h)
+                {
+                    // Z góry widać całe połacie wytarte i zabrudzone przez wozy: szarsze i ciemniejsze niż czysty beton.
+                    half worn = smoothstep(0.4h, 0.66h, SAMPLE_TEXTURE2D(_Noise, sampler_Noise, metres * 0.0067 + 0.11).r * 0.65h + noise.g * 0.35h);
+                    half grey = dot(color, half3(0.3h, 0.59h, 0.11h));
+                    color = lerp(color, grey * half3(1.0h, 0.98h, 0.94h), 0.4h + 0.35h * worn);
+                    color *= 0.86h - 0.34h * worn;
+                }
                 color *= 1.0h - damp * 0.45h;
 
                 half2 bump = half2(b.x * 2.0h - 1.0h, 1.0h - b.y * 2.0h) * _Grain * (1.0h - wet);
