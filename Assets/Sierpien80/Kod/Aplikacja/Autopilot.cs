@@ -91,7 +91,8 @@ namespace Sierpien80
                 }
                 foreach (int scene in isFirst ? new[] { 1, 2 } : new[] { 2, 1 })
                 {
-                    if (!IsIn(scene))
+                    // Do sceny 2 pierwsza osoba przechodzi przyciskiem „Dalej” z planszy sceny 1.
+                    if (IsIn(Director.StartScreen))
                     {
                         yield return Choose("przycisk/scena" + scene);
                     }
@@ -176,9 +177,11 @@ namespace Sierpien80
                 CraneCommand wanted = story.Task == null || story.HelpMove.HasValue ? CraneCommand.Standstill
                     : story.Stage.EndsWhen == "uzyte_obie_dzwignie" ? new CraneCommand(story.Hint.Slew * 2, story.Hint.Hoist * 2)
                     : story.Crane.NextMove();
-                // Lewa dłoń trzyma dźwignię obrotu, prawa dźwignię haka.
-                Pull(Side.Left, from[0] + Vector3.left * (LeverTravelM * wanted.Slew / 2));
-                Pull(Side.Right, from[1] + Vector3.back * (LeverTravelM * wanted.Hoist / 2));
+                // Lewa dłoń trzyma dźwignię obrotu, prawa dźwignię haka. Najpierw chwyt, a dopiero potem ruch.
+                float slew = scene.Desk.HeldKnob(Side.Left).HasValue ? wanted.Slew / 2f : 0;
+                float hoist = scene.Desk.HeldKnob(Side.Right).HasValue ? wanted.Hoist / 2f : 0;
+                Pull(Side.Left, from[0] + Vector3.left * (LeverTravelM * slew));
+                Pull(Side.Right, from[1] + Vector3.back * (LeverTravelM * hoist));
                 if (withPictures)
                 {
                     inStageS = pictured == story.Stage.Id ? inStageS + deltaS : 0;

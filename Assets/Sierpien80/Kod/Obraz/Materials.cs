@@ -175,7 +175,8 @@ namespace Sierpien80
                 layers[i] = Resources.Load<Texture2D>($"Materialy/mat_{i:00}_{kind}");
             }
             GraphicsFormat format = layers[0].graphicsFormat;
-            bool canCopy = (SystemInfo.copyTextureSupport & CopyTextureSupport.DifferentTypes) != 0;
+            // Karta w komputerze nie zna zapisu tekstur z gogli, więc w edytorze tekstury trzeba przerysować.
+            bool canCopy = (SystemInfo.copyTextureSupport & CopyTextureSupport.DifferentTypes) != 0 && SystemInfo.IsFormatSupported(format, GraphicsFormatUsage.Sample);
             foreach (Texture2D layer in layers)
             {
                 canCopy &= layer.graphicsFormat == format && layer.width == LayerSize && layer.height == LayerSize && layer.mipmapCount == layers[0].mipmapCount;
