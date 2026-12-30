@@ -20,11 +20,11 @@ namespace Sierpien80
         private readonly Hold[] holds = new Hold[2];
         private float clockS;
 
-        public LeverDesk(Transform parent, DataFile data, Json scene, Material steel)
+        public LeverDesk(Transform parent, DataFile data, Json scene)
         {
             Json cab = scene["kabina"];
-            slew = new LeverModel(parent, data, cab["dzwignia_obrotu_m"].Numbers(), Vector3.left, steel);
-            hoist = new LeverModel(parent, data, cab["dzwignia_haka_m"].Numbers(), Vector3.back, steel);
+            slew = new LeverModel(parent, data, cab["dzwignia_obrotu_m"].Numbers(), Vector3.left);
+            hoist = new LeverModel(parent, data, cab["dzwignia_haka_m"].Numbers(), Vector3.back);
             levers = new[] { slew, hoist };
             AddSign(parent, "dzwignia/obrot", -1);
             AddSign(parent, "dzwignia/hak", 1);
@@ -168,6 +168,7 @@ namespace Sierpien80
     public sealed class LeverModel
     {
         public const float StickM = 0.2f;
+        private const float KnobRadiusM = 0.038f;
 
         private const float MaxTiltDeg = 28.65f;
         /// <summary>Tyle trzeba przesunąć dłoń, żeby wychylić dźwignię do końca.</summary>
@@ -179,6 +180,7 @@ namespace Sierpien80
         private const float GearSlack = 0.1f;
 
         private static readonly Color Idle = Palette.Parse("#33383b");
+        private static readonly Color StickColor = Palette.Parse("#6f757a");
         private static readonly Color Hint = Palette.Parse("#f2a93b");
         private static readonly Color Reachable = Palette.Parse("#f6f1e7");
         private static readonly Color Held = Palette.Parse("#e8602c");
@@ -198,7 +200,7 @@ namespace Sierpien80
         private readonly Vector3 tiltAxis;
         private float tilt;
 
-        public LeverModel(Transform parent, DataFile data, float[] place, Vector3 positive, Material steel)
+        public LeverModel(Transform parent, DataFile data, float[] place, Vector3 positive)
         {
             this.positive = positive;
             tiltAxis = Vector3.Cross(Vector3.up, positive);
@@ -207,9 +209,12 @@ namespace Sierpien80
             root.localPosition = Curves.ToUnity(new Vector3(place[0], place[1], place[2]));
             pivot = new GameObject("Os").transform;
             pivot.SetParent(root, false);
-            Scenery.AddRenderer(pivot, "drazek", Scenery.LoadMesh(data, "drazek"), steel);
+            Material stickMaterial = Materials.Near(Materials.Solid(Materials.SunShadow.Cab), 2, 0.3f);
+            stickMaterial.SetColor("_Tint", StickColor);
+            // Drążek ma środek w połowie długości, a obraca się na dolnym końcu.
+            Scenery.AddRenderer(pivot, "drazek", Scenery.LoadMesh(data, "drazek"), stickMaterial).transform.localPosition = new Vector3(0, StickM / 2, 0);
             knobMaterial = Materials.Solid(Materials.SunShadow.Cab, 0.6f);
-            knob = Scenery.AddRenderer(pivot, "galka", Scenery.LoadMesh(data, "galka"), knobMaterial).transform;
+            knob = Scenery.AddRenderer(pivot, "galka", Shapes.Knob(KnobRadiusM, 20, 36), knobMaterial).transform;
             knob.localPosition = new Vector3(0, StickM, 0);
             Material sign = Materials.Unlit(Hint);
             arrow = Scenery.AddRenderer(root, "strzalka", Scenery.LoadMesh(data, "strzalka"), sign).transform;

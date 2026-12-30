@@ -15,6 +15,8 @@ CBUFFER_START(UnityPerMaterial)
     half _LightScale;
     half _GlowStrength;
     half _Highlight;
+    half _Rust;         // ile rdzy i odprysków ze spisanych w bryle
+    float _Detail;      // ile razy gęstsza tekstura, gdy bryła stoi tuż przy oczach
     half _ShadowKind;   // 0 bez słońca, 1 z wierzchołków, 2 mapa stoczni, 3 mapa kabiny
     float _WaterY;      // poziom wody, od którego odbite światło faluje na burtach; bardzo nisko, gdy nie ma wody
 CBUFFER_END
@@ -30,7 +32,7 @@ static const float2 TILES[16] =
 // Jak bardzo materiał się błyszczy, gdy patrzymy na wprost, i ile w nim widać rdzy, a ile sadzy.
 static const half4 LOOKS[16] =
 {
-    half4(0.05, 0.9, 0.25, 1), half4(0.3, 0.8, 0.2, 1), half4(0.03, 0.0, 0.55, 1), half4(0.03, 0.0, 0.5, 1),
+    half4(0.05, 0.9, 0.25, 1), half4(0.22, 0.8, 0.2, 1), half4(0.03, 0.0, 0.55, 1), half4(0.03, 0.0, 0.5, 1),
     half4(0.03, 0.0, 0.5, 1), half4(0.04, 0.0, 0.4, 1), half4(0.04, 0.1, 0.4, 1), half4(0.04, 0.0, 0.3, 1),
     half4(0.02, 0.0, 0.15, 0.6), half4(0.03, 0.0, 0.1, 0.5), half4(0.04, 0.0, 0.2, 0.7), half4(0.09, 0.0, 0.1, 0.3),
     half4(0.04, 0.0, 0.1, 0.8), half4(0.12, 0.75, 0.3, 0.8), half4(0.03, 0.0, 0.6, 0.6), half4(0.06, 0.85, 0.35, 1)
@@ -99,7 +101,7 @@ half4 BrylaFrag(Punkt i) : SV_Target
     int id = (int)i.material;
     half3 plain = normalize(i.normal);
     float3 toEye = GetWorldSpaceNormalizeViewDir(i.place);
-    float2 uv = i.uv * TILES[id];
+    float2 uv = i.uv * TILES[id] * _Detail;
     half4 a = SAMPLE_TEXTURE2D_ARRAY(_MaterialA, sampler_MaterialA, uv, id);
     half4 b = SAMPLE_TEXTURE2D_ARRAY(_MaterialB, sampler_MaterialB, uv, id);
     half4 look = LOOKS[id];
@@ -109,9 +111,10 @@ half4 BrylaFrag(Punkt i) : SV_Target
     half wear = i.kind.y;
     half thin = i.kind.z;
 
-    half3 albedo = i.color.rgb * a.rgb * 2.0h * (0.86h + 0.28h * grunge.r);
-    half damage = saturate(a.a * 0.7h + (grunge.g - 0.45h) * 0.8h + (1.0h - i.color.a) * 0.22h);
-    half rust = smoothstep(0.34h, 0.62h, damage) * wear * look.y;
+    // Goły metal słabo rozprasza światło, za to mocniej je odbija.
+    half3 albedo = i.color.rgb * a.rgb * (id == 1 ? 1.25h : 2.0h) * (0.86h + 0.28h * grunge.r);
+    half damage = saturate(a.a * 0.7h + (lerp(grunge.r, grunge.g, 0.4h) - 0.45h) * 0.8h + (1.0h - i.color.a) * 0.22h);
+    half rust = smoothstep(0.34h, 0.62h, damage - (1.0h - _Rust) * 0.24h) * wear * look.y;
     half3 rustColor = lerp(half3(0.06h, 0.022h, 0.012h), half3(0.24h, 0.085h, 0.03h), saturate(grunge.r * 1.3h - 0.1h));
     albedo = lerp(albedo, rustColor, rust);
     half soot = smoothstep(0.3h, 0.9h, damage + (1.0h - i.color.a) * 0.25h) * wear * look.z;

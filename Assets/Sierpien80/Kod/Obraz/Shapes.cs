@@ -249,6 +249,39 @@ namespace Sierpien80
             return Build("Znak", points, null, corners);
         }
 
+        /// <summary>Gładka gałka z bakelitu, w układzie wierzchołków brył sceny.</summary>
+        public static Mesh Knob(float radiusM, int rings, int sides)
+        {
+            Mesh ball = Sphere(radiusM, rings, sides);
+            int count = ball.vertexCount;
+            var colors = new Color32[count];
+            var light = new Vector4[count];
+            var kinds = new Vector4[count];
+            for (int i = 0; i < count; i++)
+            {
+                colors[i] = new Color32(255, 255, 255, 255);
+                // Numer materiału „guma”, bez świecenia i bez zużycia.
+                kinds[i] = new Vector4(10 * 8 / 255f, 0, 0, 0);
+            }
+            Vector3[] points = ball.vertices;
+            var normals = new Vector3[count];
+            for (int i = 0; i < count; i++)
+            {
+                normals[i] = points[i].normalized;
+                // Z góry i od okna pada więcej światła niż od podłogi.
+                float bright = 0.4f + 0.17f * normals[i].y + 0.05f * normals[i].z;
+                light[i] = new Vector4(bright, bright, bright, 1);
+            }
+            ball.normals = normals;
+            ball.colors32 = colors;
+            ball.SetUVs(0, light);
+            ball.SetUVs(1, new Vector4[count]);
+            // Jedno miejsce na materiale: gałka jest wytarta na gładko od dłoni.
+            ball.SetUVs(2, new Vector2[count]);
+            ball.SetUVs(3, kinds);
+            return ball;
+        }
+
         private static Mesh Build(string name, List<Vector3> points, List<Vector2> uv, List<int> corners)
         {
             var mesh = new Mesh { name = name };

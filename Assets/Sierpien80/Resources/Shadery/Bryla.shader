@@ -7,6 +7,8 @@ Shader "Sierpien80/Bryla"
         _LightScale ("Moc policzonego światła", Float) = 1
         _GlowStrength ("Moc świecenia", Float) = 1
         _Highlight ("Podświetlenie", Float) = 0
+        _Rust ("Ile rdzy", Float) = 1
+        _Detail ("Gęstość tekstury", Float) = 1
         _ShadowKind ("Skąd cień", Float) = 1
         _WaterY ("Poziom wody", Float) = -1000
     }

@@ -8,7 +8,7 @@ namespace Sierpien80.Edytor
     {
         private const string Root = "Assets/Sierpien80/Resources/";
 
-        public override uint GetVersion() => 4;
+        public override uint GetVersion() => 5;
 
         private void OnPreprocessTexture()
         {
@@ -22,6 +22,8 @@ namespace Sierpien80.Edytor
             bool isNoise = name.StartsWith("Materialy/szum");
             bool isGround = name.StartsWith("Rysunki/ziemia/");
             importer.textureType = TextureImporterType.Default;
+            // Bez tego nowy plik bez zapisanych ustawień wczytuje się jako tekstura sześcienna.
+            importer.textureShape = TextureImporterShape.Texture2D;
             importer.sRGBTexture = !isMaterial;
             importer.mipmapEnabled = true;
             importer.streamingMipmaps = false;

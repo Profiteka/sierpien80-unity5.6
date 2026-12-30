@@ -36,6 +36,7 @@ namespace Sierpien80.Edytor
             {
                 throw new InvalidOperationException("Nie da się przełączyć projektu na Androida. Czy moduł Android Build Support jest zainstalowany?");
             }
+            EditorUserBuildSettings.selectedBuildTargetGroup = BuildTargetGroup.Android;
             Directory.CreateDirectory(Path.GetDirectoryName(ApkPath));
             BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {

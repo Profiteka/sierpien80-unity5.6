@@ -21,11 +21,12 @@ namespace Sierpien80
             Vector3 sun = Curves.ToUnity(TowardsDawnSun).normalized;
             Vector3 disc = Curves.ToUnity(Curves.Around(1, DawnSunTurnDeg, Mathf.Tan(DiscHeightDeg * Mathf.Deg2Rad))).normalized;
             SetSun(sun, disc, Palette.Light("#ffb878", 4 / Mathf.PI));
-            SetAmbient(Palette.Light("#cfc6ee", 0.732f), Palette.Light("#b7989a", 0.732f));
-            SetFog(Palette.Light("#e2b6b4"), Palette.Light("#ffd0a0", 1.05f), 0.8f, new Vector4(0.00185f, 0, 0, 0));
+            SetAmbient(Palette.Light("#cfc9ea", 0.732f), Palette.Light("#b39c94", 0.732f));
+            SetFog(Palette.Light("#dfb9ac"), Palette.Light("#ffd0a0", 1.05f), 0.8f, new Vector4(0.00185f, 0, 0, 0));
             // Mgła leży nisko nad ziemią i wodą, 31 metrów pod kabiną.
             Shader.SetGlobalVector("_MistShape", new Vector4(-31.2f, 1 / 9f, 0.0016f, 0.62f));
-            SetSky(("#e8bcb2", 0), ("#f5bfa4", 0.05f), ("#e2abb4", 0.16f), ("#aea3cc", 0.4f), ("#8393c4", 1));
+            SetSky(("#e7bfac", 0), ("#f4c3a0", 0.05f), ("#e0b0b0", 0.16f), ("#aba7cb", 0.4f), ("#7f94c5", 1));
+            Shader.SetGlobalVector("_Grade", new Vector4(0.99f, 1.01f, 0.97f, 0.86f));
             SetLamps(null);
             SetShadowMap(crane, "stocznia", "Yard");
             SetShadowMap(crane, "kabina", "Cab");
@@ -42,6 +43,7 @@ namespace Sierpien80
             SetFog(Palette.Light("#4a3f7c"), Palette.Light("#a85a86"), 0.55f, new Vector4(0, 20, 1 / 205f, 1));
             Shader.SetGlobalVector("_MistShape", new Vector4(0, 1 / 2.2f, 0.011f, 0.42f));
             SetSky(("#dd7088", 0), ("#ab5c9a", 0.06f), ("#664f9f", 0.16f), ("#2f3d8e", 0.36f), ("#151f55", 1));
+            Shader.SetGlobalVector("_Grade", new Vector4(1.03f, 1.01f, 0.95f, 0.84f));
             SetLamps(scene["swiatlo"]["lampy"]);
         }
 

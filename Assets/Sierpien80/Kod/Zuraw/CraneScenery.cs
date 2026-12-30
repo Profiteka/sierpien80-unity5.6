@@ -20,6 +20,10 @@ namespace Sierpien80
         private static readonly Vector2 SideFloor = new Vector2(1.12f, -0.12f);
         private static readonly Vector2 FrontFloor = new Vector2(0.34f, -0.72f);
 
+        /// <summary>Tyle pól ma narysowaną nawierzchnię. Dalsze mają tylko policzone cienie.</summary>
+        private const int PaintedFields = 3;
+        private static readonly Color BareGround = Palette.Parse("#b9a297");
+
         /// <summary>Plac stoczni. Jego zero to oś żurawia na ziemi.</summary>
         public readonly Transform Yard;
         public readonly Material Moving;
@@ -32,11 +36,11 @@ namespace Sierpien80
             Yard.SetParent(parent, false);
             Yard.localPosition = Curves.ToUnity(new Vector3(0, -cab["podloga_nad_ziemia_m"].Number, cab["przed_osia_zurawia_m"].Number));
 
-            Steel = Materials.Solid(Materials.SunShadow.Cab, CabSun);
-            Moving = Outside(Materials.SunShadow.Yard);
+            Steel = Materials.Near(Materials.Solid(Materials.SunShadow.Cab, CabSun), 2.6f, 0.15f);
+            Moving = Materials.Near(Outside(Materials.SunShadow.Yard), 1.5f, 0.75f);
             Scenery.AddRenderer(parent, "kabina", Scenery.LoadMesh(data, "kabina"), Steel);
             Scenery.AddRenderer(parent, "kabina_dodatki", Scenery.LoadMesh(data, "kabina_dodatki"), Steel);
-            AddAll(parent, data, "stocznia_", Outside(Materials.SunShadow.Yard));
+            AddAll(parent, data, "stocznia_", Moving);
             Material distant = Outside(Materials.SunShadow.Vertices);
             AddAll(parent, data, "dal_", distant);
             AddAll(parent, data, "port_", distant);
@@ -73,7 +77,15 @@ namespace Sierpien80
                 float[] field = data.Floats($"ziemia_{i}.pole");
                 groundY = field[4];
                 Material material = Materials.Create("Ziemia");
-                material.SetTexture("_Map", Pictures.Load("ziemia/zuraw_" + i));
+                if (i < PaintedFields)
+                {
+                    material.SetTexture("_Map", Pictures.Load("ziemia/zuraw_" + i));
+                }
+                else
+                {
+                    material.SetFloat("_HasMap", 0);
+                    material.SetColor("_Tint", BareGround);
+                }
                 material.SetTexture("_Baked", LightMap(data, $"ziemia_{i}"));
                 material.SetVector("_Field", new Vector4(field[0], field[1], field[2], field[3]));
                 Scenery.AddRenderer(parent, "ziemia_" + i, Shapes.Floor(field[0], field[1], field[2], field[3], groundY, 8), material);
@@ -81,10 +93,10 @@ namespace Sierpien80
             // Dalej ląd nie ma już własnego rysunku, tylko ziarno i zacieki.
             Material land = Materials.Create("Ziemia");
             land.SetFloat("_HasMap", 0);
-            land.SetColor("_Tint", Palette.Parse("#c8a399"));
+            land.SetColor("_Tint", BareGround);
             land.SetVector("_Field", new Vector4(-9000, 9000, -9000, 9000));
             land.SetTexture("_Baked", DryLight());
-            Scenery.AddRenderer(parent, "lad", Shapes.Land(data.Floats("lad.obrys"), groundY - 0.12f), land);
+            Scenery.AddRenderer(parent, "lad", Shapes.Land(data.Floats("lad.obrys"), groundY - 0.25f), land);
         }
 
         /// <summary>Policzone wcześniej słońce, zasłonięcie nieba i kałuże.</summary>

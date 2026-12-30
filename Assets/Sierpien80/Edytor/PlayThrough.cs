@@ -21,10 +21,13 @@ namespace Sierpien80.Edytor
         private const string RequestKey = "Sierpien80.Proba";
         private const string PicturesFolder = "Raport/obraz";
         private const float FrameS = 0.05f;
+        /// <summary>Tyle sekund bez ani jednej klatki znaczy, że gra się nie uruchomiła albo stanęła.</summary>
+        private const double StuckAfterS = 60;
 
         private static readonly StringBuilder Report = new StringBuilder();
         private static Autopilot pilot;
         private static int errors;
+        private static double lastStepAt;
 
         static PlayThrough()
         {
@@ -81,12 +84,25 @@ namespace Sierpien80.Edytor
                 pilot.TakePictures(scene, Number(words[2]), words.Skip(3).Select(ViewOf).ToList());
             }
             Rehearsal.Drive = Step;
+            lastStepAt = EditorApplication.timeSinceStartup;
+            EditorApplication.update -= Watch;
+            EditorApplication.update += Watch;
+        }
+
+        private static void Watch()
+        {
+            if (EditorApplication.isPlaying && EditorApplication.timeSinceStartup - lastStepAt > StuckAfterS)
+            {
+                Write("BŁĄD: gra się nie uruchomiła albo stanęła.");
+                Finish();
+            }
         }
 
         private static void Step(float deltaS)
         {
             // Każda klatka to tyle samo czasu w grze, bez względu na to, jak szybko rysuje ją ten komputer.
             Time.captureDeltaTime = FrameS;
+            lastStepAt = EditorApplication.timeSinceStartup;
             try
             {
                 pilot.Step(deltaS);
@@ -114,6 +130,7 @@ namespace Sierpien80.Edytor
         {
             SessionState.EraseString(RequestKey);
             Application.logMessageReceived -= CountErrors;
+            EditorApplication.update -= Watch;
             Rehearsal.Drive = null;
             Time.captureDeltaTime = 0;
         }

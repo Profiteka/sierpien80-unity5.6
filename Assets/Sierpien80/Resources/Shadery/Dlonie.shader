@@ -3,7 +3,7 @@ Shader "Sierpien80/Dlonie"
     // Dłonie gracza: skóra przepuszcza trochę światła, więc cień na niej jest miękki i ciepły, a krawędź lekko świeci.
     Properties
     {
-        _Skin ("Skóra", Color) = (0.72, 0.47, 0.36, 1)
+        _Skin ("Skóra", Color) = (0.77, 0.58, 0.48, 1)
         _Sleeve ("Rękaw", Color) = (0.13, 0.18, 0.28, 1)
         _InCab ("W kabinie", Float) = 0
         _Glow ("Podświetlenie", Float) = 0
@@ -74,7 +74,7 @@ Shader "Sierpien80/Dlonie"
                 half sleeve = i.color.y;
                 half3 skin = _Skin.rgb * (0.86h + 0.28h * blotch.r);
                 // Knykcie i opuszki są bardziej różowe, a w zagłębieniach zostaje smar po pracy.
-                skin = lerp(skin, skin * half3(1.12h, 0.82h, 0.78h), smoothstep(0.35h, 0.75h, blotch.g) * 0.6h);
+                skin = lerp(skin, skin * half3(1.06h, 0.86h, 0.83h), smoothstep(0.35h, 0.75h, blotch.g) * 0.6h);
                 skin *= lerp(half3(0.42h, 0.36h, 0.34h), 1.0h, saturate(i.color.x * 1.35h));
                 half3 cloth = _Sleeve.rgb * (0.7h + 0.6h * pores.g) * (0.55h + 0.45h * i.color.x);
                 half3 albedo = lerp(skin, cloth, sleeve);
@@ -86,10 +86,12 @@ Shader "Sierpien80/Dlonie"
                     open = SunInCab(i.place, plain);
                 }
                 // Światło pod skórą: czerwień sięga dalej w cień niż zieleń i błękit.
-                half3 wrap = lerp(half3(0.42h, 0.2h, 0.14h), half3(0.1h, 0.1h, 0.1h), sleeve);
+                half3 wrap = lerp(half3(0.38h, 0.24h, 0.2h), half3(0.1h, 0.1h, 0.1h), sleeve);
                 half3 soft = saturate((facing + wrap) / (1.0h + wrap));
                 half3 light = AmbientOn(normal) * (0.55h + 0.45h * i.color.x) * _LightScale;
-                light += LampsOn(i.place, normal) * lerp(half3(1.0h, 0.9h, 0.85h), 1.0h, sleeve);
+                // Skóra nie bierze całej pomarańczy z lamp, bo sama jest ciepła.
+                half3 lamps = LampsOn(i.place, normal);
+                light += lerp(lamps, dot(lamps, half3(0.3h, 0.59h, 0.11h)) * half3(1.12h, 0.98h, 0.86h), 0.6h * (1.0h - sleeve));
                 light += _SunColor.rgb * soft * open * _LightScale;
                 // Cienkie palce prześwitują pod słońce.
                 half through = saturate(dot(-toEye, _SunDir.xyz)) * saturate(-facing) * (1.0h - sleeve) * i.color.w;

@@ -37,6 +37,9 @@ float4 _LampPlace[LAMP_NAJWIECEJ]; // miejsce i odwrotność kwadratu zasięgu
 half4 _LampColor[LAMP_NAJWIECEJ];
 int _LampCount;
 
+// Ostatnia korekta barw całej sceny: odcień i nasycenie (w).
+half4 _Grade;
+
 TEXTURE2D(_Noise);
 SAMPLER(sampler_Noise);
 
@@ -62,6 +65,8 @@ half3 Dither(half3 c, float2 pixel)
 
 half4 Finish(half3 c, float2 pixel)
 {
+    half grey = dot(c, half3(0.2126h, 0.7152h, 0.0722h));
+    c = max(0.0h, lerp(grey.xxx, c, _Grade.w)) * _Grade.rgb;
     return half4(Dither(SoftClip(c), pixel), 1.0h);
 }
 

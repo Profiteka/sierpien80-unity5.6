@@ -10,12 +10,13 @@ namespace Sierpien80
 
         public GateScenery(Transform parent, DataFile data, Json scene)
         {
-            Material solid = Materials.Solid(Materials.SunShadow.None);
-            foreach (string start in new[] { "brama_", "tlo_", "ziemia_dookola" })
+            Material near = Materials.Near(Materials.Solid(Materials.SunShadow.None), 1.7f, 0.5f);
+            Material distant = Materials.Solid(Materials.SunShadow.None);
+            foreach ((string start, Material material) in new[] { ("brama_", near), ("tlo_", distant), ("ziemia_dookola", distant) })
             {
                 foreach (string name in Scenery.Names(data, start))
                 {
-                    MirrorView.Show(Scenery.AddRenderer(parent, name, Scenery.LoadMesh(data, name), solid));
+                    MirrorView.Show(Scenery.AddRenderer(parent, name, Scenery.LoadMesh(data, name), material));
                 }
             }
             MirrorView.Show(Scenery.AddRenderer(parent, "swieci", Scenery.LoadMesh(data, "swieci"), Materials.Solid(Materials.SunShadow.None, 1, 1, 1.7f)));

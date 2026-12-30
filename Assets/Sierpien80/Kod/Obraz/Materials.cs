@@ -55,6 +55,14 @@ namespace Sierpien80
             return material;
         }
 
+        /// <summary>Bryła tuż przy oczach gracza: drobniejsza tekstura i inny udział rdzy.</summary>
+        public static Material Near(Material material, float detail, float rust)
+        {
+            material.SetFloat("_Detail", detail);
+            material.SetFloat("_Rust", rust);
+            return material;
+        }
+
         public static Material People(bool isPatterned)
         {
             Material material = Create("Ludzie");

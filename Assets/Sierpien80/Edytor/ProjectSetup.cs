@@ -133,6 +133,8 @@ namespace Sierpien80.Edytor
         /// <summary>Naprawia to, co wtyczka OpenXR uznaje za błąd wstrzymujący budowanie.</summary>
         private static void FixValidationIssues(BuildTargetGroup group)
         {
+            // Część reguł wtyczki czyta ustawienia platformy zaznaczonej w oknie budowania, a nie tej, dla której się buduje.
+            EditorUserBuildSettings.selectedBuildTargetGroup = group;
             var issues = new List<OpenXRFeature.ValidationRule>();
             OpenXRProjectValidation.GetCurrentValidationIssues(issues, group);
             foreach (OpenXRFeature.ValidationRule issue in issues)

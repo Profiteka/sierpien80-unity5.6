@@ -54,7 +54,7 @@ namespace Sierpien80
 
             var scenery = new CraneScenery(home, data, scene);
             rigging = new Rigging(home, data, scene, scenery.Moving);
-            desk = new LeverDesk(home, data, scene, scenery.Steel);
+            desk = new LeverDesk(home, data, scene);
             target = new TargetMark(scenery.Yard, scene["przestrzen"]);
             Json horn = scene["przestrzen"]["zuraw_z_syrena"];
             siren = new SoundSign(scenery.Yard, Curves.Around(horn["promien_m"].Number, horn["kat_deg"].Number, horn["wysokosc_syreny_m"].Number),

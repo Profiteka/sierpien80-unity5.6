@@ -12,7 +12,8 @@ using UnityEngine;
 namespace Sierpien80.Pomocnik
 {
     /// <summary>
-    /// Pozwala prowadzić projekt bez klikania w edytorze. Czyta polecenia z pliku Raport/polecenie.txt (jedno w wierszu),
+    /// Pozwala prowadzić projekt bez klikania w edytorze. Czyta polecenia z pliku Raport/polecenie.txt (jedno w wierszu;
+    /// „stop” działa od razu: przerywa grę i czyści kolejkę),
     /// wykonuje je po kolei i zapisuje w folderze Raport stan, dziennik i błędy kompilacji.
     /// Nie zależy od reszty kodu, więc działa także wtedy, gdy reszta się nie kompiluje.
     /// </summary>
@@ -78,6 +79,12 @@ namespace Sierpien80.Pomocnik
             {
                 var lines = File.ReadAllLines(path).Select(line => line.Trim()).Where(line => line.Length > 0 && !line.StartsWith("#")).ToList();
                 File.Delete(path);
+                if (lines.Remove("stop"))
+                {
+                    // Porzuca wszystko, co czekało, i wychodzi z trybu gry.
+                    Queue = new List<string>();
+                    EditorApplication.ExitPlaymode();
+                }
                 Queue = Queue.Concat(lines).ToList();
                 Append("dziennik.txt", $"{DateTime.Now:HH:mm:ss} przyjęto polecenia: {string.Join(" | ", lines)}\n");
             }
