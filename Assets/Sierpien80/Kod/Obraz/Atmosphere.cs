@@ -138,8 +138,17 @@ namespace Sierpien80
             float[] about = data.Floats(name + ".cien.opis");
             int width = (int)about[12];
             int height = (int)about[13];
-            var map = new Texture2D(width, height, TextureFormat.R16, false, true) { name = "Cien_" + name, filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
-            map.SetPixelData(data.Bytes(name + ".cien"), 0);
+            // Szesnastobitowy zapis jest dwa razy mniejszy, ale nie każda karta graficzna go zna.
+            bool isShort = SystemInfo.SupportsTextureFormat(TextureFormat.R16);
+            var map = new Texture2D(width, height, isShort ? TextureFormat.R16 : TextureFormat.RFloat, false, true) { name = "Cien_" + name, filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            if (isShort)
+            {
+                map.SetPixelData(data.Bytes(name + ".cien"), 0);
+            }
+            else
+            {
+                map.SetPixelData(System.Array.ConvertAll(data.UShorts(name + ".cien"), depth => depth / 65535f), 0);
+            }
             map.Apply(false, true);
             Materials.Own(map);
             Shader.SetGlobalTexture($"_{shaderName}Depth", map);
